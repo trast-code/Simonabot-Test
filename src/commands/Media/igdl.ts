@@ -1,6 +1,24 @@
 import { instagramGetUrl } from 'instagram-url-direct'
 import { defineCommand } from '../../types.js'
 
+const isTrustedInstagramMediaUrl = (value: unknown): value is string => {
+	if (typeof value !== 'string') return false
+	try {
+		const url = new URL(value)
+		const host = url.hostname.toLowerCase()
+		const trustedHost = host === 'cdninstagram.com' ||
+			host.endsWith('.cdninstagram.com') ||
+			host === 'fbcdn.net' ||
+			host.endsWith('.fbcdn.net')
+		return url.protocol === 'https:' &&
+			(url.port === '' || url.port === '443') &&
+			!url.username && !url.password &&
+			trustedHost
+	} catch {
+		return false
+	}
+}
+
 export default defineCommand({
 	name: 'igdl',
 	alias: ['instagram', 'insta'],
@@ -20,6 +38,7 @@ export default defineCommand({
 		}
 		if (
 			parsed.protocol !== 'https:' ||
+			(parsed.port !== '' && parsed.port !== '443') ||
 			!['instagram.com', 'www.instagram.com'].includes(parsed.hostname.toLowerCase()) ||
 			parsed.username ||
 			parsed.password ||
@@ -34,7 +53,12 @@ export default defineCommand({
 		const media = result?.media_details ?? []
 		if (!media.length) return m.reply('Error: the post is private or was not found')
 
-		for (const item of media.slice(0, 10)) {
+		const safeMedia = media.slice(0, 10).filter((item: { url?: unknown; type?: string }) =>
+			(item.type === 'video' || item.type === 'image') && isTrustedInstagramMediaUrl(item.url)
+		)
+		if (!safeMedia.length) return m.reply('❌ Instagram returned no supported media URLs.')
+
+		for (const item of safeMedia) {
 			await m.reply(item.type === 'video' ? { video: { url: item.url } } : { image: { url: item.url } })
 		}
 	}
