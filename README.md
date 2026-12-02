@@ -138,7 +138,7 @@ Standard-Präfix ist `!`. Mit `!help` wird das vollständige, automatisch erzeug
 | Gruppe | `delete`, `demote`, `disable`, `enable`, `group`, `groupinfo`, `ping`, `promote`, `remove`, `setppgc`, `support` |
 | Moderation | `ban`, `join`, `leave`, `unban` |
 | Medien | `igdl`, `lyrics`, `play`, `playv`, `spotify`, `yta`, `yts`, `ytv` |
-| Werkzeuge | `google`, `reddit`, `shorturl`, `steal`, `sticker`, `toimg`, `weather` |
+| Werkzeuge | `google`, `reddit`, `shorturl`, `weather` |
 | Reaktionen und Bild-Effekte | `reaction` (z. B. `hug`, `pat`, `slap`), `hitler`, `old`, `rainbow`, `rip`, `shit`, `trash`, `trigger`, `wanted`, `wasted` |
 | Anime und Manga | `anime`, `cosplay`, `couplepp`, `genshin`, `manga`, `neko`, `waifu`, `wallpaper` |
 | Wissen | `calc`, `define`, `element` |
